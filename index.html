@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رُكن – مساحتي الخاصة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#F4EDE1; --surface:#FFFDF9; --surface2:#EADFCB; --ink:#3E2C20; --muted:#7D6A58;
+  --accent:#8A5A3B; --accent-ink:#FFF8EE; --line:#E0D2BB; --shadow:0 1px 2px rgba(62,44,32,.08),0 6px 18px rgba(62,44,32,.06);
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#221A14; --surface:#2D231B; --surface2:#3A2E24; --ink:#F1E7D8; --muted:#B3A08B;
+    --accent:#D2A679; --accent-ink:#2A1E14; --line:#46372A; --shadow:none; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#221A14; --surface:#2D231B; --surface2:#3A2E24; --ink:#F1E7D8; --muted:#B3A08B;
+  --accent:#D2A679; --accent-ink:#2A1E14; --line:#46372A; --shadow:none; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.7}
+#app{max-width:560px;margin:0 auto;padding:18px 16px 104px}
+h1,h2,h3,p{margin:0}
+.brand{font-family:"Aref Ruqaa","Amiri",serif;font-weight:700}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* الصفحة الرئيسية */
+.hero{padding:10px 4px 18px}
+.hero .brand{font-size:44px;line-height:1.2;color:var(--accent)}
+.hero .hi{font-size:19px;margin-top:6px}
+.hero .date{color:var(--muted);font-size:14px}
+.today{display:flex;gap:10px;margin:0 0 16px}
+.today div{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.today b{display:block;font-size:22px;color:var(--accent)}
+.today span{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{display:flex;flex-direction:column;gap:10px;align-items:flex-start;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);color:inherit;text-decoration:none;min-height:124px}
+.card:active{transform:scale(.98)}
+.card .ic{width:44px;height:44px;border-radius:14px;background:var(--surface2);color:var(--accent);display:grid;place-items:center}
+.card h3{font-size:17px;font-weight:700}
+.card p{font-size:13px;color:var(--muted);line-height:1.5}
+
+/* رأس القسم */
+.top{display:flex;align-items:center;gap:10px;margin:4px 0 16px}
+.back{width:40px;height:40px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--accent);text-decoration:none}
+.top h2{font-size:22px;font-weight:700}
+.top small{display:block;color:var(--muted);font-size:13px;line-height:1.3}
+
+/* عناصر مشتركة */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.add{display:flex;gap:8px;margin-bottom:12px}
+.add.col{flex-direction:column}
+input[type=text],textarea{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 14px;min-height:46px}
+textarea{resize:vertical;min-height:96px}
+.btn{background:var(--accent);color:var(--accent-ink);border-radius:14px;padding:0 18px;min-height:46px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.ghost{background:var(--surface2);color:var(--ink)}
+.btn.danger.sure{background:#9b3b2e;color:#fff}
+.row{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:8px}
+.row .tx{flex:1;min-width:0;overflow-wrap:anywhere}
+.row.done .tx{color:var(--muted);text-decoration:line-through}
+.chk{width:30px;height:30px;border-radius:10px;border:2px solid var(--accent);display:grid;place-items:center;color:transparent;flex:none}
+.done>.chk,.chk.on{background:var(--accent);color:var(--accent-ink)}
+.chk svg{width:18px;height:18px;stroke-width:2.6}
+.del{width:36px;height:36px;border-radius:10px;color:var(--muted);display:grid;place-items:center;flex:none;font-size:13px}
+.del.sure{background:#9b3b2e;color:#fff;width:auto;padding:0 10px}
+.empty{text-align:center;color:var(--muted);padding:26px 10px;border:1px dashed var(--line);border-radius:16px}
+.bar{height:8px;border-radius:8px;background:var(--surface2);overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:8px}
+.col1{flex:1;min-width:0}
+.meta{font-size:13px;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.stars{display:flex;gap:2px;direction:ltr}
+.stars button{width:34px;height:34px;color:var(--line)}
+.stars button.on{color:var(--accent)}
+.stars svg{fill:currentColor;stroke:currentColor;width:24px;height:24px}
+.pill{border-radius:20px;padding:4px 14px;font-size:14px;font-weight:700;background:var(--surface2)}
+.pill.s1{background:var(--surface2)} .pill.s2{background:var(--accent);color:var(--accent-ink)}
+.pill.s3{border:1.5px solid var(--accent);color:var(--accent);background:none}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips .row{margin:0;cursor:pointer;width:100%;text-align:start}
+.week{display:flex;gap:6px;align-items:flex-end;height:74px;margin-top:10px}
+.week div{flex:1;text-align:center;font-size:12px;color:var(--muted)}
+.week i{display:block;margin:0 auto 4px;width:100%;max-width:26px;border-radius:6px;background:var(--surface2);position:relative}
+.week i b{position:absolute;inset:auto 0 0 0;background:var(--accent);border-radius:6px}
+details.row{display:block}
+details summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;gap:8px}
+details summary::-webkit-details-marker{display:none}
+details p{white-space:pre-wrap;margin:8px 0;color:var(--muted)}
+.seg{display:flex;background:var(--surface2);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;min-height:40px;border-radius:10px}
+.seg button.on{background:var(--surface);font-weight:700;color:var(--accent)}
+label.l{display:block;font-weight:700;margin:0 0 8px}
+.sp{height:10px}
+
+/* الشريط السفلي */
+nav{position:fixed;inset:auto 0 0 0;background:var(--surface);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav .in{max-width:560px;margin:0 auto;display:flex}
+nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--muted);text-decoration:none;padding:6px 0;border-radius:14px}
+nav a.on{color:var(--accent);font-weight:700}
+nav a.on .pil{background:var(--surface2)}
+nav .pil{width:52px;height:30px;border-radius:16px;display:grid;place-items:center}
+nav svg.i{width:22px;height:22px}
+.toast{position:fixed;inset:auto 0 calc(84px + env(safe-area-inset-bottom,0px)) 0;margin:auto;width:max-content;max-width:90%;background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:20px;font-size:14px;z-index:9}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .12s}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav aria-label="التنقل الرئيسي"><div class="in" id="nav"></div></nav>
+
+<script>
+/* ============ 1) الإعدادات والبيانات ============ */
+const STORE_KEY = 'rukn:v1';
+const ICONS = {
+  home:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  daily:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+  worship:'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z',
+  study:'M4 19.5V5a2 2 0 0 1 2-2h13v14H6a2 2 0 0 0-2 2.5zM6 17h13M9 7h6',
+  skills:'M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z',
+  projects:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',
+  wins:'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3',
+  vault:'M3 4h18v5H3zM5 9v11h14V9M10 13h4',
+  settings:'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M14 4v4M8 10v4M16 16v4',
+  back:'M5 12h14M13 6l6 6-6 6', trash:'M5 7h14M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
+  check:'M5 12l5 5 9-10', plus:'M12 5v14M5 12h14'
+};
+const SECTIONS = [
+  {id:'daily',    t:'يومي',      s:'مهام اليوم وخواطرك'},
+  {id:'worship',  t:'عبادتي',    s:'صلواتك وأذكارك وورْدك'},
+  {id:'study',    t:'طلب العلم', s:'كتبك ودوراتك وتقدّمك'},
+  {id:'skills',   t:'مهاراتي',   s:'ما تتقنينه وما تتعلمينه'},
+  {id:'projects', t:'مشاريعي',   s:'أفكارك وما تعملين عليه'},
+  {id:'wins',     t:'إنجازاتي',  s:'سجلّ ما أنجزتِه'},
+  {id:'vault',    t:'خِزانتي',   s:'ملاحظات وأشياء تحفظينها'},
+  {id:'settings', t:'الإعدادات', s:'الاسم والمظهر والنسخ'}
+];
+const NAV = ['home','daily','worship','study','settings'];
+const ACTS = ['الفجر','الظهر','العصر','المغرب','العشاء','أذكار الصباح','أذكار المساء','ورد القرآن'];
+const STATUS = ['فكرة','قيد العمل','مكتمل'];
+
+const fresh = () => ({name:'', theme:'auto', items:{daily:[],study:[],skills:[],projects:[],wins:[],vault:[]}, days:{}});
+let state = fresh();
+let memoryOnly = false;
+
+function load(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw){ const d = JSON.parse(raw); state = Object.assign(fresh(), d, {items:Object.assign(fresh().items, d.items||{})}); }
+  }catch(e){ memoryOnly = true; }
+}
+function save(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+  catch(e){ if(!memoryOnly){ memoryOnly = true; toast('تعذّر الحفظ على هذا المتصفح، ستبقى البيانات حتى إغلاق الصفحة'); } }
+}
+
+/* ============ 2) أدوات مساعدة ============ */
+const $ = s => document.querySelector(s);
+const fmt = n => Number(n).toLocaleString('ar-EG');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const dayKey = (d = new Date()) => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const icon = (k, cls='') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[k]}"/></svg>`;
+const today = () => (state.days[dayKey()] ||= {w:{}, note:''});
+const items = k => state.items[k];
+function toast(msg){
+  const t = document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t);
+  setTimeout(()=>t.remove(), 2600);
+}
+function applyTheme(){
+  if(state.theme==='auto') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', state.theme);
+}
+const delBtn = (k,id) => `<button class="del" data-act="del" data-k="${k}" data-id="${id}" aria-label="حذف">${icon('trash')}</button>`;
+const empty = msg => `<div class="empty">${msg}</div>`;
+const addRow = (ph, btn='إضافة') => `<div class="add"><input type="text" id="addtx" placeholder="${ph}" maxlength="120"><button class="btn" data-act="add">${btn}</button></div>`;
+
+/* ============ 3) عرض كل قسم ============ */
+const VIEWS = {
+  home(){
+    const t = today(), wDone = ACTS.filter((_,i)=>t.w[i]).length;
+    const dl = items('daily'), dDone = dl.filter(x=>x.on===dayKey()).length;
+    const date = new Date().toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'});
+    const sub = {
+      daily:`${fmt(dDone)} من ${fmt(dl.length)} مهام اليوم`,
+      worship:`${fmt(wDone)} من ${fmt(ACTS.length)} اليوم`,
+      study:`${fmt(items('study').length)} في قائمتك`,
+      skills:`${fmt(items('skills').length)} مهارات`,
+      projects:`${fmt(items('projects').length)} مشاريع`,
+      wins:`${fmt(items('wins').length)} إنجازات`,
+      vault:`${fmt(items('vault').length)} محفوظات`,
+      settings:'تخصيص المساحة'
+    };
+    return `<header class="hero"><div class="brand">رُكن</div>
+      <p class="hi">السلام عليكم${state.name?'، '+esc(state.name):''}</p><p class="date">${date}</p></header>
+      <div class="today"><div><b>${fmt(wDone)}/${fmt(ACTS.length)}</b><span>عبادتي اليوم</span></div>
+      <div><b>${fmt(dDone)}/${fmt(dl.length)}</b><span>مهام يومي</span></div></div>
+      <div class="grid">${SECTIONS.map(s=>`<a class="card" href="#${s.id}"><span class="ic">${icon(s.id)}</span>
+        <h3>${s.t}</h3><p>${sub[s.id]}</p></a>`).join('')}</div>`;
+  },
+
+  daily(){
+    const k = dayKey();
+    const list = items('daily').map(x=>`<div class="row ${x.on===k?'done':''}">
+      <button class="chk" data-act="tick" data-id="${x.id}" aria-label="إنجاز">${icon('check')}</button>
+      <span class="tx">${esc(x.t)}</span>${delBtn('daily',x.id)}</div>`).join('');
+    return addRow('أضيفي مهمة', 'إضافة') + (list || empty('لا مهام بعد. اكتبي أول مهمة لليوم، وستتجدد كل يوم تلقائياً.')) +
+      `<div class="sp"></div><label class="l" for="note">خواطر اليوم</label>
+       <textarea id="note" data-bind="note" placeholder="ماذا يدور في بالك اليوم؟">${esc(today().note)}</textarea>`;
+  },
+
+  worship(){
+    const t = today(), n = ACTS.filter((_,i)=>t.w[i]).length;
+    const days = [...Array(7)].map((_,j)=>{ const d=new Date(); d.setDate(d.getDate()-(6-j));
+      const c = ACTS.filter((_,i)=>(state.days[dayKey(d)]?.w||{})[i]).length;
+      return `<div><i style="height:48px"><b style="height:${c/ACTS.length*100}%"></b></i>${d.toLocaleDateString('ar',{weekday:'narrow'})}</div>`; }).join('');
+    return `<div class="panel"><b>تقدّم اليوم: ${fmt(n)} من ${fmt(ACTS.length)}</b>
+      <div class="bar"><i style="width:${n/ACTS.length*100}%"></i></div><div class="week">${days}</div></div>
+      <div class="chips">${ACTS.map((a,i)=>`<button class="row ${t.w[i]?'done':''}" data-act="worship" data-i="${i}">
+        <span class="chk">${icon('check')}</span><span class="tx">${a}</span></button>`).join('')}</div>`;
+  },
+
+  study(){
+    const list = items('study').map(x=>`<div class="row"><div class="col1"><div class="tx">${esc(x.t)}</div>
+      <div class="bar"><i style="width:${x.p||0}%"></i></div>
+      <input type="range" min="0" max="100" step="5" value="${x.p||0}" data-act="range" data-id="${x.id}" aria-label="نسبة التقدم">
+      <span class="meta">${fmt(x.p||0)}٪ مكتمل</span></div>${delBtn('study',x.id)}</div>`).join('');
+    return addRow('كتاب أو دورة أو درس…') + (list || empty('أضيفي كتاباً أو دورة تتعلمينها، وتابعي نسبة تقدّمك فيها.'));
+  },
+
+  skills(){
+    const list = items('skills').map(x=>`<div class="row"><div class="col1"><div class="tx">${esc(x.t)}</div>
+      <div class="stars">${[1,2,3,4,5].map(n=>`<button class="${(x.lv||0)>=n?'on':''}" data-act="lv" data-id="${x.id}" data-lv="${n}" aria-label="مستوى ${n}">
+        <svg class="i" viewBox="0 0 24 24"><path d="${ICONS.skills}"/></svg></button>`).join('')}</div></div>${delBtn('skills',x.id)}</div>`).join('');
+    return addRow('مهارة تتقنينها أو تتعلمينها') + (list || empty('سجّلي مهاراتك وقيّمي مستواك فيها من ١ إلى ٥.'));
+  },
+
+  projects(){
+    const list = items('projects').map(x=>`<div class="row"><span class="tx">${esc(x.t)}</span>
+      <button class="pill s${(x.st||0)+1}" data-act="status" data-id="${x.id}">${STATUS[x.st||0]}</button>${delBtn('projects',x.id)}</div>`).join('');
+    return addRow('اسم المشروع أو الفكرة') + (list || empty('ابدئي بفكرة. اضغطي على الحالة لتنتقل من فكرة إلى قيد العمل إلى مكتمل.'));
+  },
+
+  wins(){
+    const list = [...items('wins')].reverse().map(x=>`<div class="row"><div class="col1"><div class="tx">${esc(x.t)}</div>
+      <span class="meta">${new Date(x.d).toLocaleDateString('ar',{day:'numeric',month:'long',year:'numeric'})}</span></div>${delBtn('wins',x.id)}</div>`).join('');
+    return addRow('ما الذي أنجزتِه؟', 'تسجيل') + (list || empty('كل خطوة تُحسب. سجّلي أول إنجاز لك.'));
+  },
+
+  vault(){
+    const list = [...items('vault')].reverse().map(x=>`<details class="row"><summary>${icon('vault')}<span class="col1">${esc(x.t)}</span></summary>
+      <p>${esc(x.b||'')}</p>${delBtn('vault',x.id)}</details>`).join('');
+    return `<div class="add col"><input type="text" id="addtx" placeholder="العنوان" maxlength="80">
+      <textarea id="addbody" placeholder="النص أو الرابط أو أي شيء تريدين حفظه"></textarea>
+      <button class="btn" data-act="add">حفظ في الخزانة</button></div>` + (list || empty('خزانتك فارغة. احفظي فيها ما لا تريدين أن يضيع.'));
+  },
+
+  settings(){
+    return `<div class="panel"><label class="l" for="nm">اسمك</label>
+      <input type="text" id="nm" data-bind="name" value="${esc(state.name)}" placeholder="يظهر في التحية" maxlength="30"></div>
+      <div class="panel"><label class="l">المظهر</label><div class="seg">
+        ${[['auto','تلقائي'],['light','فاتح'],['dark','داكن']].map(([v,l])=>`<button class="${state.theme===v?'on':''}" data-act="theme" data-v="${v}">${l}</button>`).join('')}</div></div>
+      <div class="panel"><label class="l" for="bk">نسخة احتياطية</label>
+        <p class="meta" style="margin-bottom:8px">بياناتك محفوظة على هذا الجهاز فقط. انسخي النص أدناه واحفظيه، أو الصقي نسخة سابقة ثم اضغطي استعادة.</p>
+        <textarea id="bk" style="direction:ltr;font-size:12px"></textarea>
+        <div class="add" style="margin:8px 0 0"><button class="btn ghost" data-act="export">إظهار ونسخ</button><button class="btn" data-act="import">استعادة</button></div></div>
+      <div class="panel"><label class="l">مسح كل البيانات</label>
+        <button class="btn danger ghost" data-act="reset">مسح كل شيء</button></div>`;
+  }
+};
+
+/* ============ 4) التوجيه والعرض ============ */
+function route(){ const r = location.hash.slice(1); return VIEWS[r] ? r : 'home'; }
+function render(){
+  const r = route(), sec = SECTIONS.find(s=>s.id===r);
+  const head = sec ? `<div class="top"><a class="back" href="#home" aria-label="رجوع">${icon('back')}</a>
+    <div><h2>${sec.t}</h2><small>${sec.s}</small></div></div>` : '';
+  $('#app').innerHTML = head + VIEWS[r]();
+  $('#nav').innerHTML = NAV.map(id=>{ const s = SECTIONS.find(x=>x.id===id);
+    return `<a href="#${id}" class="${r===id?'on':''}"><span class="pil">${icon(id)}</span>${s?s.t:'الرئيسية'}</a>`; }).join('');
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', render);
+
+/* ============ 5) الأحداث ============ */
+const find = (k,id) => items(k).find(x=>x.id===id);
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-act]'); if(!b) return;
+  const a = b.dataset.act, r = route(), id = b.dataset.id;
+  if(a==='add'){
+    const tx = $('#addtx').value.trim(); if(!tx){ toast('اكتبي شيئاً أولاً'); return; }
+    const o = {id:uid(), t:tx};
+    if(r==='wins') o.d = Date.now();
+    if(r==='vault') o.b = $('#addbody').value.trim();
+    items(r).push(o);
+  }
+  else if(a==='del'){
+    if(!b.classList.contains('sure')){ b.classList.add('sure'); b.textContent='تأكيد الحذف'; setTimeout(()=>{ if(b.isConnected) render(); },3000); return; }
+    state.items[b.dataset.k] = items(b.dataset.k).filter(x=>x.id!==id);
+  }
+  else if(a==='tick'){ const x=find('daily',id); x.on = x.on===dayKey() ? null : dayKey(); }
+  else if(a==='worship'){ const t=today(); t.w[b.dataset.i] = !t.w[b.dataset.i]; }
+  else if(a==='lv'){ const x=find('skills',id), n=+b.dataset.lv; x.lv = x.lv===n ? n-1 : n; }
+  else if(a==='status'){ const x=find('projects',id); x.st = ((x.st||0)+1)%3; }
+  else if(a==='theme'){ state.theme=b.dataset.v; applyTheme(); }
+  else if(a==='export'){ const t=$('#bk'); t.value=JSON.stringify(state); t.select();
+    try{ navigator.clipboard.writeText(t.value).then(()=>toast('تم النسخ')); }catch(_){} return; }
+  else if(a==='import'){
+    try{ const d=JSON.parse($('#bk').value); state=Object.assign(fresh(),d,{items:Object.assign(fresh().items,d.items||{})}); applyTheme(); toast('تمت الاستعادة'); }
+    catch(_){ toast('النص غير صالح، الصقي النسخة كاملة'); return; }
+  }
+  else if(a==='reset'){
+    if(!b.classList.contains('sure')){ b.classList.add('sure'); b.textContent='اضغطي مرة أخرى للتأكيد'; setTimeout(()=>{ if(b.isConnected) render(); },3000); return; }
+    state=fresh(); applyTheme(); toast('تم مسح البيانات');
+  }
+  else return;
+  save(); render();
+});
+document.addEventListener('change', e=>{
+  if(e.target.dataset.act==='range'){ find('study',e.target.dataset.id).p = +e.target.value; save(); render(); }
+});
+document.addEventListener('input', e=>{
+  const k = e.target.dataset.bind;
+  if(k==='note') today().note = e.target.value;
+  else if(k==='name') state.name = e.target.value.trim();
+  else return;
+  save();
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Enter' && e.target.id==='addtx' && route()!=='vault') document.querySelector('[data-act="add"]').click();
+});
+
+/* ============ 6) التشغيل ============ */
+load(); applyTheme(); render();
+</script>
+</body>
+</html>
